@@ -31,5 +31,11 @@ comments:
 #  disqus_shortname: ""         # see https://disqus.com
 #  isso_domain: ""              # see https://isso-comments.de
 
+exclude:
+  - assets/fontawesome/README.md
+  - assets/katex/README.md
+  - Gemfile
+  - Gemfile.lock
+
 plugins:
  - jekyll-feed

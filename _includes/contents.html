@@ -1,0 +1,32 @@
+<details class="contents" hidden>
+  <summary aria-label="Contents">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M2 5h20 M2 12h20 M2 19h20"/>
+      <path d="M5 5l14 14 M5 19L19 5"/>
+    </svg>
+  </summary>
+  <nav aria-label="Contents">
+    <h2>Contents</h2>
+    <ol></ol>
+  </nav>
+</details>
+<script>
+  new ResizeObserver(() => {
+    document.documentElement.style.setProperty('--header-height', siteHeader.offsetHeight + 'px');
+  }).observe(siteHeader);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const menu = document.querySelector('.contents');
+    const headings = document.querySelectorAll('article > h1[id], article > h2[id], article > h3[id]');
+    if (headings.length < 2) return;
+
+    const list = menu.querySelector('ol');
+    headings.forEach(heading => {
+      const link = document.createElement('a');
+      link.href = '#' + encodeURIComponent(heading.id);
+      link.textContent = heading.textContent.trim();
+      list.appendChild(document.createElement('li')).appendChild(link);
+    });
+    menu.hidden = false;
+  });
+</script>

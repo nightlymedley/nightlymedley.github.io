@@ -1,6 +1,6 @@
 h1, h2, h3, h4, h5, h6
   font-family: $heading-font
-  font-weight: 600
+  font-weight: 500
   line-height: 1.2 // Headings usually look better with tighter line height
   
 body
@@ -11,13 +11,14 @@ body
 
 p
   text-align: justify
+  overflow-wrap: anywhere
 
 a
   color: $link
   transition: .25s
   box-shadow: 0 2px transparent
   text-decoration-color: transparent
-  header &, footer &, nav &
+  footer &, nav &
     font-weight: bold
   header &, footer &, nav &:not(:hover)
     color: inherit

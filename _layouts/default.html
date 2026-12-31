@@ -10,6 +10,20 @@
   {% include menu.html menu=site.navigation %}
   {% include menu.html menu=site.external %}
 </header>
+{% if site.show_frame %}
+<script>
+  const siteHeader = document.querySelector('body > header');
+  function updateHeader() {
+    siteHeader.classList.toggle('scrolled', window.scrollY > 0);
+  }
+  window.addEventListener('scroll', updateHeader, { passive: true });
+  updateHeader();
+</script>
+{% endif %}
+
+{% if site.show_frame and site.show_minimal != true and page.url != '/' %}
+  {% include contents.html %}
+{% endif %}
 
 {{ content }}
 

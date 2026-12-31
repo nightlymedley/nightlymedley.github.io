@@ -1,25 +1,51 @@
 ---
 ---
 
-@import utils, basic, layout, classes, rouge_github
+{% include sass/utils.sass %}
+{% include sass/basic.sass %}
+{% include sass/layout.sass %}
+{% include sass/classes.sass %}
+{% include sass/rouge_github.sass %}
 
-body
-  background: light(93)
-  background: light(93, 5)
-  padding: 0 calc(38% - 22rem)
+$content-max-width: 780px
 
 body > *
   background: light(100)
   background: light(100, 5)
   color: light(0, 100)
-  padding: 1.75em calc(22% - 6rem)
-  padding: clamp(1.5em, 4vw, 1.75em) max(1.5em, 22% - 6rem)
-  box-shadow: 0 -1px gray(10) inset, 0 0 1em light-dark(gray(10), transparent), 0 0 0 1px light-dark(transparent, light(26))
+  padding: 1.75em 1.5em
+  padding: clamp(1.5em, 4vw, 1.75em) max(1.5em, (100% - #{$content-max-width}) / 2)
+
+body > main, body > article:has(> header)
+  padding-top: clamp(40px, 6vw, 64px)
+  > header + p
+    margin-top: clamp(32px, 4vw, 40px)
+    > img:first-child
+      margin-top: 0
+
+body > article:has(+ footer.nowrap)
+  padding-bottom: clamp(40px, 5vw, 56px)
+  > :last-child
+    margin-bottom: 0
+  + footer
+    padding-top: clamp(40px, 5vw, 56px)
+
+body > header
+  box-shadow: inset 0 -1px light-dark(gray(10), rgba(white, .08))
+  position: sticky
+  top: 0
+  z-index: 1
+  &.scrolled
+    background: rgba(#FEFFFF, .9)
+    background: light-dark(rgba(#FEFFFF, .9), rgba(light(5), .9))
+    -webkit-backdrop-filter: blur(16px)
+    backdrop-filter: blur(16px)
 
 body > header, body > footer
-  background: light(20)
-  background: light(20, 5)
-  color: light(100)
+  background: #FEFFFF
+  background: light-dark(#FEFFFF, light(5))
+  color: #000
+  color: light-dark(#000, #fff)
 
 {% if site.show_frame contains "." %}
 
@@ -35,3 +61,53 @@ body > header, body > footer
       border-radius: 0 0 4px 4px
 
 {% endif %}
+
+html
+  scroll-padding-top: calc(var(--header-height, 0px) + 24px)
+
+.contents
+  display: none
+
+@media (min-width: $content-max-width + 500px)
+  .contents:not([hidden])
+    display: block
+    position: fixed
+    top: calc(var(--header-height) + 16px)
+    left: 24px
+    width: min(260px, 50% - #{$content-max-width * .5 + 56px})
+    height: fit-content
+    max-height: calc(100vh - var(--header-height) - 32px)
+    overflow: auto
+    padding: 0
+    background: transparent
+    font: 1rem/1.4 $heading-font
+    summary
+      display: grid
+      place-items: center
+      width: 44px
+      height: 44px
+      cursor: pointer
+      list-style: none
+      &:focus-visible
+        outline-offset: -3px
+      &::-webkit-details-marker
+        display: none
+    &[open] path:first-child, &:not([open]) path:last-child
+      display: none
+    nav
+      margin: 2rem 0 0 10px
+    h2
+      font-size: 1.25rem
+      margin: 0 0 1.5rem
+    ol
+      padding-left: 1.4em
+      color: light-dark(#595959, #bcbcbc)
+    li
+      margin: 0 0 .8em
+    a
+      margin: 0
+      font-weight: 400
+      color: inherit
+      overflow-wrap: anywhere
+      &:hover, &:focus-visible
+        text-decoration-color: currentColor
